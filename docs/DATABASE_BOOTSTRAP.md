@@ -7,7 +7,7 @@
 ## Purpose
 
 `energy-store-admin database bootstrap` initializes and verifies the
-`energy_ingest` application schema in an already provisioned MariaDB database.
+`energy-ingest` application schema in an already provisioned MariaDB database.
 
 The command uses the same SQLx migration path compiled into `energy-store`.
 Migration files under `crates/energy-store/migrations/` remain the

@@ -34,7 +34,7 @@ The ingestion core should not contain Data Custodian-specific acquisition logic 
 
 ## Decision
 
-`energy_ingest` will use pluggable **Data Custodian adapters**.
+`energy-ingest` will use pluggable **Data Custodian adapters**.
 
 A Data Custodian adapter is a project software component. It is not an additional Green Button industry actor.
 

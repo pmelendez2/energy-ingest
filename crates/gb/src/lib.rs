@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Green Button parsing and normalization support for `energy_ingest`.
+//! Green Button parsing and normalization support for `energy-ingest`.
 //!
 //! # Purpose
 //!

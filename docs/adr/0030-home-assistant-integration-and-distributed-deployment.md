@@ -24,7 +24,7 @@ The `ha_energy_usage` repository (`energy_usage` domain) shall use
 Home Assistant's Python integration framework for config entries, entities, coordination, and
 Recorder statistics. Green Button processing, source registration, physical
 meter relationships, revision handling, and stream resolution belong in
-Rust `energy_ingest`. Home Assistant shall not directly access MariaDB.
+Rust `energy-ingest`. Home Assistant shall not directly access MariaDB.
 
 ### Two-stage installation
 

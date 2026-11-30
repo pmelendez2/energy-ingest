@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` may continue to hold Energy Usage Information after the authorization used to acquire it has expired, been revoked, or otherwise become unavailable.
+`energy-ingest` may continue to hold Energy Usage Information after the authorization used to acquire it has expired, been revoked, or otherwise become unavailable.
 
 Authorization lifecycle and data-retention lifecycle are different concerns.
 

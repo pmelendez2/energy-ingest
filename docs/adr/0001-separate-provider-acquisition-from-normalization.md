@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` may obtain Energy Usage Information through more than one acquisition mechanism.
+`energy-ingest` may obtain Energy Usage Information through more than one acquisition mechanism.
 
 Supported acquisition mechanisms may include:
 
@@ -49,7 +49,7 @@ After acquisition, supported Green Button/ESPI content is passed to the shared G
 
 The Data Custodian adapter must not define an independent canonical energy-data format.
 
-Data that does not conform to a Green Button/ESPI version supported by `energy_ingest` is outside the current ingestion scope unless a later architectural decision explicitly expands that scope.
+Data that does not conform to a Green Button/ESPI version supported by `energy-ingest` is outside the current ingestion scope unless a later architectural decision explicitly expands that scope.
 
 Authentication belongs to the acquisition/authentication boundary rather than the Green Button parser.
 

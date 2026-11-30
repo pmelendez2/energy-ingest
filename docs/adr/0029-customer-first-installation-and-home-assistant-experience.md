@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` acquires and maintains canonical electricity and natural-gas
+`energy-ingest` acquires and maintains canonical electricity and natural-gas
 usage records from customer-authorized sources. `ha_energy_usage` makes those
 records useful within Home Assistant. Customers seek usable energy information,
 not a database administration or software development experience.

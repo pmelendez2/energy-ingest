@@ -30,6 +30,9 @@ see [Installation](../INSTALLATION.md).
 
 ## Stable release gate
 
+Run `python3 scripts/manage_doc_versions.py --check` and review
+[version management](VERSION_MANAGEMENT.md) before tagging.
+
 Before tagging, run `bash scripts/audit-dependencies.sh` and
 `bash scripts/test-prod-release-versions.sh` in addition to the
 mandatory checks above. CI also audits Rust dependencies.

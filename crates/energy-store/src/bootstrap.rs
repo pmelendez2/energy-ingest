@@ -5,7 +5,7 @@
 //! # Purpose
 //!
 //! Provides the administrative database bootstrap workflow used to
-//! initialize or update an `energy_ingest` MariaDB database.
+//! initialize or update an `energy-ingest` MariaDB database.
 //!
 //! # Architecture
 //!
@@ -76,7 +76,7 @@ pub enum DatabaseBootstrapError {
     MissingTable(&'static str),
 }
 
-/// Initializes or updates an `energy_ingest` database.
+/// Initializes or updates an `energy-ingest` database.
 ///
 /// # Purpose
 ///

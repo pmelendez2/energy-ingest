@@ -35,7 +35,7 @@ inspection output.
 For each `MeterReading`, the inspector resolves its related `ReadingType` and
 associated `IntervalBlock` resources.
 
-The Rust type `MeterReadingSummary` is an `energy_ingest` summary of those
+The Rust type `MeterReadingSummary` is an `energy-ingest` summary of those
 Green Button resources. It is not a new Green Button resource type.
 
 Terms such as "measurement stream" and "measurement series" are intentionally

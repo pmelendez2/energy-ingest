@@ -8,11 +8,11 @@ Provide authoritative terminology for project documentation.
 
 **Intended Audience:** Developers, contributors, maintainers, and users.
 
-This glossary is the single terminology reference for the `energy_ingest` project.
+This glossary is the single terminology reference for the `energy-ingest` project.
 
 For established energy-industry and Green Button / Energy Services Provider Interface (ESPI) terms, this project does **not** redefine the term.
 
-Instead, each industry term points to an authoritative external source. Any accompanying project note explains only how `energy_ingest` uses the term in project documentation and source code.
+Instead, each industry term points to an authoritative external source. Any accompanying project note explains only how `energy-ingest` uses the term in project documentation and source code.
 
 Project-specific software terms are defined directly in this document.
 
@@ -28,7 +28,7 @@ https://www.greenbuttonalliance.org/technical-info
 
 Project usage:
 
-Use `Authorized Third Party` only when an `energy_ingest` deployment is actually operating in that Green Button/ESPI role.
+Use `Authorized Third Party` only when an `energy-ingest` deployment is actually operating in that Green Button/ESPI role.
 
 Do not use the term as a generic synonym for an external application or integration.
 
@@ -124,7 +124,7 @@ Project usage:
 
 Use `Download My Data` or `DMD` when referring to Green Button data made available to a Retail Customer for download.
 
-Within `energy_ingest`, DMD commonly results in Green Button XML acquired as a file for local ingestion.
+Within `energy-ingest`, DMD commonly results in Green Button XML acquired as a file for local ingestion.
 
 ### Electric Distribution Company (EDC)
 
@@ -190,7 +190,7 @@ Project usage:
 
 Use `Energy Usage Information` when referring to the Green Button/ESPI source-domain concept.
 
-The normalized internal representation used by `energy_ingest` is a project-specific concept and should not be described as redefining EUI.
+The normalized internal representation used by `energy-ingest` is a project-specific concept and should not be described as redefining EUI.
 
 ### Green Button
 

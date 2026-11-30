@@ -8,7 +8,7 @@
 
 ## Context
 
-`energy_ingest` requires a durable relational representation for normalized
+`energy-ingest` requires a durable relational representation for normalized
 Green Button/ESPI energy data and the application state needed to explain,
 re-import, revise, and validate that data.
 
@@ -75,7 +75,7 @@ A Data Custodian represents the external organization or system responsible for
 the source data.
 
 An Acquisition Source represents the configured source through which
-`energy_ingest` acquires data from that Data Custodian.
+`energy-ingest` acquires data from that Data Custodian.
 
 Application-controlled identifiers are used internally.
 

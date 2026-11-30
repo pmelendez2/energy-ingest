@@ -59,7 +59,7 @@ Use `snake_case`.
 Examples:
 
 ```text
-energy_ingest
+energy_resource
 energy_store
 energy_test
 interval_reading
@@ -76,6 +76,17 @@ Examples:
 energy-ingest
 energy-test
 ```
+
+### Public project and deployment names
+
+Use `energy-ingest` for project, repository, service, database, account,
+configuration directory, state directory and archive names. Use hyphens
+in deployment names and underscores only for language or framework
+identifiers. Quote SQL identifiers when required.
+Do not introduce legacy aliases or fallback paths. Existing deployments
+must be backed up and migrated before using the new names.
+
+Run `python3 scripts/check-project-naming.py` to check tracked files.
 
 ### Environment variables
 

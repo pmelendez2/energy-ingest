@@ -8,7 +8,7 @@
 
 ## Context
 
-`energy_ingest` maintains tested Green Button/ESPI provider profiles with
+`energy-ingest` maintains tested Green Button/ESPI provider profiles with
 sanitized golden fixtures. A profile describes observed compatibility for an
 Energy Data Custodian (EDC) and its relevant participating providers,
 such as a community aggregator, retail supplier, or distribution utility.

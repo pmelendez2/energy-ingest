@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` needs an operational interface for:
+`energy-ingest` needs an operational interface for:
 
 - configuring Data Custodian integrations;
 - importing local files;
@@ -35,7 +35,7 @@ Possible future interfaces include:
 - other local applications.
 
 The Home Assistant Energy Dashboard is intended to provide energy visualization.
-`energy_ingest` should not duplicate that visualization functionality merely to
+`energy-ingest` should not duplicate that visualization functionality merely to
 provide administration.
 
 The project therefore needs a stable separation between:
@@ -47,7 +47,7 @@ The project therefore needs a stable separation between:
 
 ## Decision
 
-`energy_ingest` will use a CLI-first administration model.
+`energy-ingest` will use a CLI-first administration model.
 
 The CLI will be a client of shared application and service logic rather than the
 owner of that logic.

@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` stores canonical application data in MariaDB and may retain original Green Button/ESPI source artifacts.
+`energy-ingest` stores canonical application data in MariaDB and may retain original Green Button/ESPI source artifacts.
 
 The project needs a simple recovery policy that identifies what must be protected without turning the architecture into a backup runbook.
 
@@ -82,7 +82,7 @@ Retained sources may be replayed through current ingestion logic, subject to nor
 
 Export is separate from backup.
 
-Backup exists to reconstruct an `energy_ingest` installation.
+Backup exists to reconstruct an `energy-ingest` installation.
 
 Export exists to provide a portable representation of user-owned canonical energy data.
 

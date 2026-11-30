@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! MariaDB persistence for `energy_ingest`.
+//! MariaDB persistence for `energy-ingest`.
 //!
 //! # Purpose
 //!

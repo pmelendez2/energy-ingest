@@ -4,14 +4,14 @@
 set -eu
 
 case "${MARIADB_DATABASE:-}" in
-    ''|*[!A-Za-z0-9_]*)
+    ''|*[!A-Za-z0-9_-]*)
         echo "invalid MARIADB_DATABASE" >&2
         exit 1
         ;;
 esac
 
 case "${MARIADB_USER:-}" in
-    ''|*[!A-Za-z0-9_]*)
+    ''|*[!A-Za-z0-9_-]*)
         echo "invalid MARIADB_USER" >&2
         exit 1
         ;;

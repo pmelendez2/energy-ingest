@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` acquires Energy Usage Information through supported Green Button/ESPI mechanisms.
+`energy-ingest` acquires Energy Usage Information through supported Green Button/ESPI mechanisms.
 
 The acquisition mechanism may vary, but the ingestion data contract remains supported Green Button/ESPI XML.
 
@@ -19,7 +19,7 @@ Real Green Button data may contain sensitive Retail Customer information, so tes
 
 ## Decision
 
-`energy_ingest` will use a layered, deterministic testing strategy based primarily on:
+`energy-ingest` will use a layered, deterministic testing strategy based primarily on:
 
 - standard Rust testing facilities;
 - synthetic Green Button data;
@@ -34,7 +34,7 @@ Detailed test commands, framework configuration, fixture layout, and CI matrices
 
 ## Green Button / ESPI Scope
 
-The project supports only Green Button/ESPI representations explicitly supported by `energy_ingest`.
+The project supports only Green Button/ESPI representations explicitly supported by `energy-ingest`.
 
 It does not claim to ingest arbitrary utility XML, JSON, CSV, or proprietary formats.
 

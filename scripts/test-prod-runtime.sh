@@ -41,16 +41,17 @@ docker run -d --name "$DB" --network "$NET" \
 dst=/run/secrets/energy_db_pwd,readonly" \
     --mount "type=bind,src=$TMP_DIR/energy_db_root_pwd,\
 dst=/run/secrets/energy_db_root_pwd,readonly" \
-    -e MARIADB_DATABASE=energy_ingest_runtime_test \
-    -e MARIADB_USER=energy_ingest_runtime_test \
+    -e MARIADB_DATABASE=energy-ingest-runtime-test \
+    -e MARIADB_USER=energy-ingest-runtime-test \
     -e MARIADB_PASSWORD_FILE=/run/secrets/energy_db_pwd \
     -e MARIADB_ROOT_PASSWORD_FILE=/run/secrets/energy_db_root_pwd \
     --health-cmd='healthcheck.sh --connect --innodb_initialized' \
-    --health-interval=2s --health-retries=30 \
+    --health-interval=5s --health-timeout=3s \
+    --health-retries=20 --health-start-period=60s \
     "$DB_IMAGE" >/dev/null
 
 healthy=false
-for _ in $(seq 1 60); do
+for _ in $(seq 1 100); do
     status="$(docker inspect -f '{{.State.Health.Status}}' "$DB")"
     if [ "$status" = healthy ]; then
         healthy=true
@@ -63,6 +64,7 @@ for _ in $(seq 1 60); do
 done
 if [ "$healthy" != true ]; then
     echo 'MariaDB did not become healthy.' >&2
+    docker inspect --format '{{json .State.Health}}' "$DB" >&2
     docker logs --tail 30 "$DB" >&2
     exit 1
 fi
@@ -71,8 +73,8 @@ fi
 # We then apply the restricted grant policy used by production.
 docker cp "$ROOT/deploy/docker-compose/10-runtime-grants.sh" \
     "$DB:/tmp/10-runtime-grants.sh"
-docker exec -e MARIADB_DATABASE=energy_ingest_runtime_test \
-    -e MARIADB_USER=energy_ingest_runtime_test \
+docker exec -e MARIADB_DATABASE=energy-ingest-runtime-test \
+    -e MARIADB_USER=energy-ingest-runtime-test \
     "$DB" sh -c '
         export MARIADB_ROOT_PASSWORD="$(cat \
             /run/secrets/energy_db_root_pwd)"
@@ -87,36 +89,36 @@ dst=/run/secrets/energy_db_pwd,readonly"
 echo 'Testing privileged migration with protected root secret ...'
 docker run --rm --network "$NET" \
     --mount "$root_mount" \
-    -e ENGY_DB_NAME=energy_ingest_runtime_test \
+    -e ENGY_DB_NAME=energy-ingest-runtime-test \
     "$IMAGE" database bootstrap
 
 echo 'Testing application authentication with protected secret ...'
 docker run --rm --network "$NET" \
     --mount "$app_mount" \
-    -e ENGY_DB_NAME=energy_ingest_runtime_test \
-    -e ENGY_DB_USER=energy_ingest_runtime_test \
+    -e ENGY_DB_NAME=energy-ingest-runtime-test \
+    -e ENGY_DB_USER=energy-ingest-runtime-test \
     "$IMAGE" custodian create RuntimeTest
 
 echo 'Testing application authentication ...'
 docker run --rm --network "$NET" \
     --mount "$app_mount" \
-    -e ENGY_DB_NAME=energy_ingest_runtime_test \
-    -e ENGY_DB_USER=energy_ingest_runtime_test \
+    -e ENGY_DB_NAME=energy-ingest-runtime-test \
+    -e ENGY_DB_USER=energy-ingest-runtime-test \
     "$IMAGE" source list 1
 
 echo 'Testing importer entrypoint ...'
 docker run --rm --network "$NET" \
     --mount "$app_mount" \
-    -e ENGY_DB_NAME=energy_ingest_runtime_test \
-    -e ENGY_DB_USER=energy_ingest_runtime_test \
+    -e ENGY_DB_NAME=energy-ingest-runtime-test \
+    -e ENGY_DB_USER=energy-ingest-runtime-test \
     --entrypoint /usr/local/bin/engy-st-imp-prod-ep \
     "$IMAGE" --help >/dev/null
 
 echo 'Testing production API health and authentication boundary ...'
 docker run -d --name "$API" --network "$NET" \
     --mount "$app_mount" \
-    -e ENGY_DB_NAME=energy_ingest_runtime_test \
-    -e ENGY_DB_USER=energy_ingest_runtime_test \
+    -e ENGY_DB_NAME=energy-ingest-runtime-test \
+    -e ENGY_DB_USER=energy-ingest-runtime-test \
     -e ENGY_API_LISTEN=0.0.0.0:8080 \
     --entrypoint /usr/local/bin/engy-api-prod-ep \
     "$IMAGE" >/dev/null

@@ -21,6 +21,10 @@ if ! command -v docker >/dev/null; then
   exit 1
 fi
 
+python3 scripts/manage_doc_versions.py --check
+python3 scripts/check-doc-release.py
+python3 scripts/check-release-notes.py
+
 echo 'Scanning local Git history for secrets...'
 docker run --rm \
   -v "$PWD:/work:ro" -w /work \

@@ -9,13 +9,13 @@
 
 A Data Custodian may describe an implementation or payload as Green Button compliant or certified.
 
-Certification or self-description is useful provenance, but it does not prove that every individual payload is syntactically valid, structurally complete, semantically usable, or compatible with the Green Button/ESPI versions supported by `energy_ingest`.
+Certification or self-description is useful provenance, but it does not prove that every individual payload is syntactically valid, structurally complete, semantically usable, or compatible with the Green Button/ESPI versions supported by `energy-ingest`.
 
 Conversely, absence of known certification does not automatically prove that otherwise valid supported Green Button/ESPI data is unusable.
 
 ## Decision
 
-`energy_ingest` will validate source data independently of Data Custodian certification status.
+`energy-ingest` will validate source data independently of Data Custodian certification status.
 
 Acceptance of Green Button/ESPI input will be based on the source data and the project's supported Green Button/ESPI contract rather than solely on certification claims.
 

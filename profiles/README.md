@@ -11,7 +11,7 @@
 **Profiles improve regression coverage; they are not a prerequisite for
  ingesting otherwise supported Green Button data.**
 
-`energy_ingest` accepts supported XML independently of whether its energy
+`energy-ingest` accepts supported XML independently of whether its energy
 provider has a registered profile. Profiles preserve representative, reviewed
 XML behavior as regression fixtures. They help detect changes to parser and
 ingestion behavior across providers, commodities, reporting intervals, and
@@ -32,7 +32,7 @@ California-specific CCA relationship.
 
 ## Running Commands
 
-From the **`energy_ingest` repository root**, developers can run:
+From the **`energy-ingest` repository root**, developers can run:
 
 ```bash
 cargo run -p gb_profile -- list

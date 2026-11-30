@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! OAuth support for `energy_ingest`.
+//! OAuth support for `energy-ingest`.
 //!
 //! # Purpose
 //!

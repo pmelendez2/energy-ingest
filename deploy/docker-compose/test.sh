@@ -51,8 +51,8 @@ umask 077
 generate_secret "$TMP_DIR/db_pwd"
 generate_secret "$TMP_DIR/root_pwd"
 
-export ENGY_TEST_DB_NAME=energy_ingest_test
-export ENGY_TEST_DB_USER=energy_ingest_test
+export ENGY_TEST_DB_NAME=energy-ingest-test
+export ENGY_TEST_DB_USER=energy-ingest-test
 export ENGY_TEST_DB_PWD_FILE="$TMP_DIR/db_pwd"
 export ENGY_TEST_DB_ROOT_PWD_FILE="$TMP_DIR/root_pwd"
 

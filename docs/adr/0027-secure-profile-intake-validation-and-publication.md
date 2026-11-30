@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` uses Green Button™ provider profiles to preserve reviewed,
+`energy-ingest` uses Green Button™ provider profiles to preserve reviewed,
 sanitized examples of real-world provider behavior and strengthen regression
 coverage. Profiles are not an ingestion allowlist: supported XML may be
 validated and ingested without a registered profile.
