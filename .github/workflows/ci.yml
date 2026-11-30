@@ -47,6 +47,8 @@ jobs:
           fi
       - name: Validate public project naming
         run: python3 scripts/check-project-naming.py
+      - name: Validate independent software versions
+        run: python3 scripts/manage_doc_versions.py --check
       - name: Validate documentation
         run: |
           python3 scripts/check-docs.py --strict-metadata

@@ -685,7 +685,7 @@ async fn healthz() -> StatusCode {
     modifiers(&BearerSecurity),
     info(
         title = "Energy Ingest HTTP API",
-        version = "0.1.0",
+        version = env!("CARGO_PKG_VERSION"),
         description = "Authenticated meter history and Green Button import"
     ),
 )]

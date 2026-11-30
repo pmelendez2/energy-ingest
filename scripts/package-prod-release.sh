@@ -14,6 +14,7 @@ out_dir="$2"
 image="${ENGY_RELEASE_IMAGE:-docker.io/pmelendez2/gb-energy-ingest:$version}"
 [[ "$image" == *":$version" ]] || usage
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+python3 "$root/scripts/manage_doc_versions.py" --check
 expected_version="$(<"$root/release/VERSION")"
 
 if [[ "$version" != *-rc.* ]] &&

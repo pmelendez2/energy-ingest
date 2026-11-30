@@ -50,10 +50,14 @@ See `SECURITY.md` and the architecture decision records under `docs/adr/`.
 ## Project status
 
 Production images are published for `linux/amd64` and `linux/arm64`.
-The published production release is `0.1.9`. The next planned release
-is `0.1.10`, recorded in [`release/VERSION`](release/VERSION).
-The planned version must not be installed until its GitHub release and
-Docker images have been published and verified.
+The following are source checkout version targets, not publication claims:
+
+- Backend development target: <!-- current-version:energy-ingest -->0.1.10<!-- /current-version:energy-ingest -->
+- HA integration compatibility target: <!-- current-version:ha-energy-usage -->0.1.5<!-- /current-version:ha-energy-usage -->
+
+The integration target is maintained independently; it is not evidence of
+completed compatibility testing or publication. Install only verified releases.
+
 For installation, select the most recent stable
 [GitHub release](https://github.com/pmelendez2/energy-ingest/releases).
 

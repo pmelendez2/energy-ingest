@@ -29,6 +29,11 @@ jobs:
           fi
           git fetch origin main
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Verify version metadata and release notes
+        run: |
+          python3 scripts/manage_doc_versions.py --check
+          python3 scripts/check-doc-release.py
+          python3 scripts/check-release-notes.py
       - name: Audit Rust dependencies
         run: bash scripts/audit-dependencies.sh --install
       - name: Run isolated verification

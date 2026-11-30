@@ -175,12 +175,13 @@ container state, and health without displaying credential values.
 
 ## Published production image
 
-The production Compose template selects the released multi-platform
-image `docker.io/pmelendez2/gb-energy-ingest:0.1.0` using
-`ENGY_APP_IMAGE`. It is published for AMD64 and ARM64 Linux containers;
-production users do not need to build the Rust image locally.
-The full release checks, native Pi 5 smoke-test scope, and digest are
-recorded in [release validation](testing/RELEASE_0_1_0_VALIDATION.md).
+The official installation ZIP sets `ENGY_APP_IMAGE` to the versioned image
+for its release. Use the [published installer](https://github.com/pmelendez2/energy-ingest/releases)
+and its included environment template; do not substitute a source checkout's
+release target for an available release. Production users do not need to
+build the Rust image locally. Images are published for AMD64 and ARM64 Linux.
+See [historical release validation](testing/RELEASE_0_1_0_VALIDATION.md)
+for the original 0.1.0 validation evidence.
 
 ## Production Administrative Image
 

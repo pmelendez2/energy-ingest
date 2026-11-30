@@ -16,12 +16,13 @@ HELP
 if [[ ${1:-} == '--help' ]]; then usage; exit 0; fi
 [[ $# -le 1 ]] || { usage >&2; exit 2; }
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-out="${1:-$root/dist/install-review-0.1.4}"
+version="$(<"$root/release/VERSION")"
+out="${1:-$root/dist/install-review-$version}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"
-image='energy-ingest:pre-0.1.4-arm64'
-archive='energy-ingest-install-review-0.1.4.zip'
-image_tar='energy-ingest-pre-0.1.4-arm64.tar'
+image="energy-ingest:pre-$version-arm64"
+archive="energy-ingest-install-review-$version.zip"
+image_tar="energy-ingest-pre-$version-arm64.tar"
 
 for program in docker python3 sha256sum unzip; do
     command -v "$program" >/dev/null || {
@@ -35,7 +36,7 @@ if [[ -e "$out/$archive" || -e "$out/$image_tar" ]]; then
 fi
 
 echo 'Validating normal customer production package...'
-bash "$root/scripts/check-prod-package.sh" 0.1.4
+bash "$root/scripts/check-prod-package.sh" "$version"
 
 echo 'Building local ARM64 release image (not publishing)...'
 docker buildx build --platform linux/arm64 --load \
@@ -49,11 +50,11 @@ arch="$(docker image inspect "$image" --format '{{.Architecture}}')"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
-bash "$root/scripts/package-prod-release.sh" 0.1.4 "$tmp"
+bash "$root/scripts/package-prod-release.sh" "$version" "$tmp"
 
 # Rewrite only the installer example's image reference. The official
 # release package builder remains unchanged for subsequent publication.
-python3 - "$tmp/energy-ingest-prod-0.1.4.zip" \
+python3 - "$tmp/energy-ingest-prod-$version.zip" \
     "$out/$archive" "$image" <<'PY'
 # SPDX-License-Identifier: MIT
 import pathlib
@@ -95,21 +96,21 @@ docker save -o "$out/$image_tar" "$image"
     sha256sum -c SHA256SUMS
     unzip -tq "$archive" >/dev/null
 )
-cat > "$out/READ_ME_FIRST.txt" <<'NOTES'
-LOCAL REVIEW ONLY — NOT AN OFFICIAL v0.1.4 RELEASE
+cat > "$out/READ_ME_FIRST.txt" <<NOTES
+LOCAL REVIEW ONLY — NOT AN OFFICIAL v$version RELEASE
 
 Copy the installation ZIP, ARM64 image tar, and SHA256SUMS together.
 On piha, before installation, verify the files with:
     sha256sum -c SHA256SUMS
 Then load the locally built pre-release image:
-    docker load -i energy-ingest-pre-0.1.4-arm64.tar
+    docker load -i $image_tar
 Extract the ZIP into a FRESH installation directory and follow
 its docs/INSTALL_LINUX.md and docs/INSTALLATION.md.
 
 Do not use this bundle to upgrade or overwrite an existing database.
 Use only on a disposable/clean Energy Ingest installation after
 explicitly deciding how existing data will be handled.
-The image name energy-ingest:pre-0.1.4-arm64 is local only.
+The image name $image is local only.
 No GitHub/Docker Hub publication occurs in this process.
 NOTES
 printf '\nCandidate artifacts are ready in: %s\n' "$out"

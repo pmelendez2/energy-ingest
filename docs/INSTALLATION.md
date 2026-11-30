@@ -134,7 +134,8 @@ recreate database volumes. See [Configuration](CONFIGURATION.md).
 
 ## Home Assistant integration
 
-The separate `ha_energy_usage` Home Assistant integration is not part of
+The separate [ha-energy-usage](https://github.com/pmelendez2/ha-energy-usage)
+Home Assistant integration is not part of
 this backend installer. It communicates through the authenticated Energy
 Ingest API; Home Assistant never connects directly to MariaDB. The HA
 integration's installation and runtime validation are a separate stage.

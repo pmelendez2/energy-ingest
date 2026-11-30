@@ -80,6 +80,11 @@ else
     fmt_result="PASS"
 fi
 
+VERSION_OUTPUT="$TEMP_DIR/versions.txt"
+run_check "Software version consistency" "$VERSION_OUTPUT" \
+    python3 scripts/manage_doc_versions.py --check
+run_check "Version and Python regressions" "$VERSION_OUTPUT" \
+    python3 -m unittest discover -s tests -p 'test_*.py'
 run_check "Compilation" "$CHECK_OUTPUT" cargo check --workspace
 check_result="PASS"
 

@@ -63,10 +63,19 @@ mkdir -p "$tmp/stable" "$tmp/rc"
 
 for target in stable rc; do
     cp -a scripts release deploy docs "$tmp/$target/"
+    cp -a Cargo.toml Cargo.lock README.md "$tmp/$target/"
+    for manifest in crates/*/Cargo.toml; do
+        mkdir -p "$tmp/$target/${manifest%/*}"
+        cp "$manifest" "$tmp/$target/$manifest"
+    done
+    mkdir -p "$tmp/$target/crates/energy-api/src"
+    cp crates/energy-api/src/lib.rs \
+        "$tmp/$target/crates/energy-api/src/"
+    python3 "$tmp/$target/scripts/manage_doc_versions.py" \
+        --set-energy-ingest "$stable" >/dev/null
 done
 
-printf '%s\n' "$stable" >"$tmp/stable/release/VERSION"
-printf '%s\n' "$rc" >"$tmp/rc/release/VERSION"
+# RC packaging uses an explicit candidate tag from a stable source target.
 
 echo 'Checking stable package.'
 env -u ENGY_RELEASE_IMAGE \
@@ -125,5 +134,10 @@ expect_fail env ENGY_RELEASE_IMAGE="$rc_image" \
 expect_fail env ENGY_RELEASE_IMAGE="$rc_image" \
     bash "$tmp/stable/scripts/check-prod-package.sh" \
     "$stable"
+
+echo 'Checking stale compatibility metadata rejection.'
+printf '%s\n' '9.9.9' >"$tmp/stable/release/HA_ENERGY_USAGE_VERSION"
+expect_fail env -u ENGY_RELEASE_IMAGE \
+    bash "$tmp/stable/scripts/package-prod-release.sh" "$stable" "$tmp"
 
 echo 'Release version regression tests: PASS'
