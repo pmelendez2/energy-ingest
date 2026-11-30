@@ -18,10 +18,10 @@ fi
 : "${ENGY_DB_NAME:?database name is required}"
 : "${ENGY_DB_USER:?database user is required}"
 case "$ENGY_DB_NAME" in
-    *[!A-Za-z0-9_]*|'') echo 'invalid database name' >&2; exit 1;;
+    *[!A-Za-z0-9_-]*|'') echo 'invalid database name' >&2; exit 1;;
 esac
 case "$ENGY_DB_USER" in
-    *[!A-Za-z0-9_]*|'') echo 'invalid database user' >&2; exit 1;;
+    *[!A-Za-z0-9_-]*|'') echo 'invalid database user' >&2; exit 1;;
 esac
 secret=/run/secrets/energy_db_pwd
 [ -r "$secret" ] || { echo 'database secret missing' >&2; exit 1; }

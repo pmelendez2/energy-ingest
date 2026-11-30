@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` is developed primarily in a Linux Home Lab environment and is expected to run on both x86-64 and ARM64 systems.
+`energy-ingest` is developed primarily in a Linux Home Lab environment and is expected to run on both x86-64 and ARM64 systems.
 
 The project should avoid unnecessary coupling to one host distribution while still defining a practical, testable baseline.
 

@@ -69,7 +69,7 @@ Development:
 
 ```text
 Compose project: energy-ingest-dev
-Database:        energy_ingest_dev
+Database:        energy-ingest-dev
 Database state:  persistent
 Cargo caches:    persistent
 Usage:           interactive development
@@ -79,7 +79,7 @@ Test:
 
 ```text
 Compose project: energy-ingest-test
-Database:        energy_ingest_test
+Database:        energy-ingest-test
 Database state:  ephemeral
 Credentials:     generated per run
 Usage:           automated verification
@@ -485,13 +485,13 @@ The reference names are intentionally distinct:
 
 ```text
 Development Compose project: energy-ingest-dev
-Development database:        energy_ingest_dev
+Development database:        energy-ingest-dev
 
 Test Compose project:        energy-ingest-test
-Test database:               energy_ingest_test
+Test database:               energy-ingest-test
 
 Production Compose project:  energy-ingest
-Production database:         energy_ingest
+Production database:         energy-ingest
 ```
 
 Development and test resources must not depend on a Docker Swarm deployment or

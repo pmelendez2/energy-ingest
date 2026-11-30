@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` exposes a local application API for Home Assistant and other trusted Home Lab clients.
+`energy-ingest` exposes a local application API for Home Assistant and other trusted Home Lab clients.
 
 The API should not assume that every process or device on the local network is automatically authorized.
 
@@ -82,7 +82,7 @@ Local API credentials are distinct from:
 - SSH credentials;
 - and unrelated Home Lab secrets.
 
-Home Assistant receives only its `energy_ingest` API credential and consumes canonical data through the API rather than accessing MariaDB directly.
+Home Assistant receives only its `energy-ingest` API credential and consumes canonical data through the API rather than accessing MariaDB directly.
 
 General credential policy follows [ADR-0018](0018-security-identities-credentials-and-secret-management-policy.md).
 

@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` uses Green Button™ XML fixtures to test parsing, provider
+`energy-ingest` uses Green Button™ XML fixtures to test parsing, provider
 profiles, and ingestion. Customer-supplied exports can contain identifying
 references, account relationships, and distinctive usage histories. Valid XML
 and passing tests do not establish that data is safe to share. ADR-0025

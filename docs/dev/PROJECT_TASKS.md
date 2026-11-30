@@ -247,7 +247,7 @@ standard Docker Compose.
 The deployment provides:
 
 - Compose project `energy-ingest`;
-- database `energy_ingest`;
+- database `energy-ingest`;
 - persistent MariaDB storage;
 - production runtime and administrative database credentials;
 - file-backed Compose secrets;

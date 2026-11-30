@@ -36,7 +36,7 @@ all Green Button schemas or formal Green Button Alliance certification.
 
 ## Maintaining the Profile
 
-From the **`energy_ingest` repository root**:
+From the **`energy-ingest` repository root**:
 
 ```bash
 cargo run -p gb_profile -- validate sdge

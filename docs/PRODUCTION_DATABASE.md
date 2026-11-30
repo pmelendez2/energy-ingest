@@ -73,8 +73,8 @@ The configuration template uses:
 
 ```text
 ENGY_DB_IMAGE=mariadb:lts
-ENGY_DB_NAME=energy_ingest
-ENGY_DB_USER=energy_ingest
+ENGY_DB_NAME=energy-ingest
+ENGY_DB_USER=energy-ingest
 ENGY_DB_PWD_FILE=./prod-secrets/energy_db_pwd
 ENGY_DB_ROOT_PWD_FILE=./prod-secrets/energy_db_root_pwd
 ```

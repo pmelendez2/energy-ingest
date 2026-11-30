@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # AI-assisted: ChatGPT / GPT-6; 2026-10-09.
 #
-# Create a repeatable source review ZIP for the energy_ingest project.
+# Create a repeatable source review ZIP for the energy-ingest project.
 #
 # Usage:
 #   bash scripts/create_review_zip.sh
@@ -26,11 +26,11 @@ project_root="$(cd -- "$script_dir/.." && pwd)"
 repo_root="$(git -C "$project_root" rev-parse --show-toplevel)"
 
 if [[ ! -f "$project_root/Cargo.toml" ]]; then
-    echo 'Missing energy_ingest/Cargo.toml' >&2
+    echo 'Missing energy-ingest/Cargo.toml' >&2
     exit 1
 fi
 
-output="$project_root/energy_ingest_review.zip"
+output="$project_root/energy-ingest-review.zip"
 include_fixtures=0
 audit_fixtures=0
 approve_fixtures=0
@@ -212,7 +212,7 @@ changes = subprocess.check_output([
 ], text=True)
 
 manifest = [
-    "# energy_ingest review archive manifest",
+    "# energy-ingest review archive manifest",
     f"git_revision: {head}",
     f"tracked_worktree_changes: {str(bool(changes)).lower()}",
     f"xml_fixtures_included: {str(include_fixtures).lower()}",

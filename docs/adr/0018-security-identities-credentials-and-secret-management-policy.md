@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` uses several credential domains, including Data Custodian authentication, database access, local API authentication, administration, and backup/recovery.
+`energy-ingest` uses several credential domains, including Data Custodian authentication, database access, local API authentication, administration, and backup/recovery.
 
 These credentials have different owners and lifecycles and must not become interchangeable merely for convenience.
 

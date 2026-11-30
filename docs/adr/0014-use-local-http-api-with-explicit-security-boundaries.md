@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` needs a stable application boundary for Home Assistant and other local consumers.
+`energy-ingest` needs a stable application boundary for Home Assistant and other local consumers.
 
 Direct database access would expose the physical schema, distribute database credentials, and couple clients to persistence implementation details.
 
@@ -15,7 +15,7 @@ The API also needs a clear separation from Data Custodian authentication and fro
 
 ## Decision
 
-`energy_ingest` will expose a versioned local HTTP API as the normal integration boundary for application clients.
+`energy-ingest` will expose a versioned local HTTP API as the normal integration boundary for application clients.
 
 Clients such as Home Assistant will use the application API rather than access MariaDB directly.
 

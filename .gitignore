@@ -15,7 +15,7 @@ test-output/
 coverage/
 .test-status.md
 .test-history.csv
-energy_ingest_*.zip
+energy-ingest-*.zip
 dist/
 __pycache__/
 *.py[cod]

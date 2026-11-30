@@ -1,6 +1,6 @@
 <!-- AI provenance: annotated 2026-10-08; origin not asserted. -->
 
-# energy_ingest
+# energy-ingest
 
 Local-first residential energy-data ingestion service.
 

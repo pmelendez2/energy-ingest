@@ -6,7 +6,7 @@ set -euo pipefail
 
 AGE_IDENTITY="${ENERGY_INGEST_AGE_IDENTITY:-}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
-AGE_FILE="${ENERGY_INGEST_DEV_SECRETS:-${CONFIG_HOME}/energy_ingest/dev_secrets.age}"
+AGE_FILE="${ENERGY_INGEST_DEV_SECRETS:-${CONFIG_HOME}/energy-ingest/dev_secrets.age}"
 
 DB_HOST="127.0.0.1"
 DB_PORT="3307"
@@ -67,7 +67,7 @@ fi
 
 umask 077
 
-CLIENT_CONFIG=$(mktemp /dev/shm/energy_ingest-mariadb.XXXXXX.cnf)
+CLIENT_CONFIG=$(mktemp /dev/shm/energy-ingest-mariadb.XXXXXX.cnf)
 
 cleanup() {
     rm -f "${CLIENT_CONFIG}"

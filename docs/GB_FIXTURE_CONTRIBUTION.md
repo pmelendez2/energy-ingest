@@ -13,7 +13,7 @@ regression tests against realistic utility data formats.
 
 Utilities and community choice aggregators (CCAs) can implement Green Button
 XML differently. Valid regression fixtures help prevent changes to the
-`energy_ingest` parser and ingestion pipeline from breaking compatibility
+`energy-ingest` parser and ingestion pipeline from breaking compatibility
 with electric distribution companies (EDCs) or CCAs. Real exports are useful
 starting points but can expose customer, meter, location, and detailed energy
 usage information. **Never publish original exports or private candidates.**
@@ -52,14 +52,14 @@ The command below will not overwrite an existing secret:
 
 ```bash
 umask 077
-mkdir -p ~/.config/energy_ingest
-if [ ! -e ~/.config/energy_ingest/fixture_privacy_secret ]; then
+mkdir -p ~/.config/energy-ingest
+if [ ! -e ~/.config/energy-ingest/fixture_privacy_secret ]; then
     openssl rand -hex 32 > \
-      ~/.config/energy_ingest/fixture_privacy_secret
+      ~/.config/energy-ingest/fixture_privacy_secret
 fi
-chmod 600 ~/.config/energy_ingest/fixture_privacy_secret
+chmod 600 ~/.config/energy-ingest/fixture_privacy_secret
 export FIXTURE_PRIVACY_SECRET="$(
-    cat ~/.config/energy_ingest/fixture_privacy_secret
+    cat ~/.config/energy-ingest/fixture_privacy_secret
 )"
 ```
 

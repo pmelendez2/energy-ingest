@@ -5,7 +5,7 @@
 **Purpose:** Confirm that representative XML feeds retain useful resource
 relationships without contacting an EDC/CCA or disclosing identifiers.
 
-Run from the `energy_ingest` workspace:
+Run from the `energy-ingest` workspace:
 
 ```bash
 cargo run -p fixture_privacy -- relationships \

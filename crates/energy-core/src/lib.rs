@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 
-//! Shared application types and logic for `energy_ingest`.
+//! Shared application types and logic for `energy-ingest`.
 //!
 //! # Purpose
 //!
 //! Provides provider-independent types and behavior shared by the other
-//! `energy_ingest` crates.
+//! `energy-ingest` crates.
 //!
 //! # Maintainer
 //!

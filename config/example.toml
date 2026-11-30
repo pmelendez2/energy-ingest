@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 #
 
-# Example energy_ingest configuration.
+# Example energy-ingest configuration.
 #
 # Do not place passwords, OAuth client secrets, access tokens, or refresh
 # tokens in this file.

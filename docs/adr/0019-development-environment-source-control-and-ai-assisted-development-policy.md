@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` is an open-source Rust project with a local-first development workflow and may use substantial AI assistance.
+`energy-ingest` is an open-source Rust project with a local-first development workflow and may use substantial AI assistance.
 
 The project needs reproducible development, human ownership of accepted work, and a lightweight source-control process suitable for a sole maintainer.
 
@@ -33,7 +33,7 @@ Secrets, mutable runtime credentials, generated local state, and customer-specif
 
 ## Runtime and Environment Separation
 
-`energy_ingest` is a local-first application distributed for production use
+`energy-ingest` is a local-first application distributed for production use
 through supported prebuilt containers. Operating the production application
 must not require a Rust toolchain, source checkout, contributor test database,
 or knowledge of internal database identifiers.

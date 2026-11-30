@@ -7,13 +7,13 @@
 
 ## Context
 
-`energy_ingest` requires durable relational storage for canonical readings, revisions, provenance, ingestion state, coverage, gaps, and related application state.
+`energy-ingest` requires durable relational storage for canonical readings, revisions, provenance, ingestion state, coverage, gaps, and related application state.
 
 The persistence layer must support transactions and relational integrity while remaining practical for a residential Home Lab deployment on amd64 and arm64 systems.
 
 ## Decision
 
-MariaDB will be the initial persistent relational backend for `energy_ingest`.
+MariaDB will be the initial persistent relational backend for `energy-ingest`.
 
 MariaDB is an implementation choice for the initial architecture, not a permanent guarantee that no other backend can ever be supported.
 

@@ -37,7 +37,7 @@ Data Custodian API behavior will be simulated separately using local Data Custod
 Conceptually:
 
 ```text
-energy_ingest
+energy-ingest
    |       |
    |       +----------------------+
    |                              |
@@ -91,7 +91,7 @@ The exact OAuth test server and HTTP mocking implementation are development-tool
 
 ## Consequences
 
-OAuth behavior can be tested without implementing an authorization server inside `energy_ingest`.
+OAuth behavior can be tested without implementing an authorization server inside `energy-ingest`.
 
 Data Custodian API behavior can evolve independently from OAuth test infrastructure.
 

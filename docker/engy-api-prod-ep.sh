@@ -19,7 +19,7 @@ fi
 : "${ENGY_DB_USER:?database user required}"
 for value in "$ENGY_DB_NAME" "$ENGY_DB_USER"; do
     case "$value" in
-        ''|*[!A-Za-z0-9_]*)
+        ''|*[!A-Za-z0-9_-]*)
             echo 'Invalid database identifier.' >&2
             exit 2
             ;;

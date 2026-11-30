@@ -186,7 +186,7 @@ pub struct IntervalReadingRecord {
 
 /// Human-readable inspection summary for one Green Button MeterReading.
 ///
-/// This is an `energy_ingest` summary type built from the Green Button
+/// This is an `energy-ingest` summary type built from the Green Button
 /// `MeterReading`, its related `ReadingType`, and associated `IntervalBlock`
 /// resources. It is not a new Green Button resource type.
 #[derive(Debug, Clone, PartialEq, Eq)]

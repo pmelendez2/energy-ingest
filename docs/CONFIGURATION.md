@@ -41,8 +41,8 @@ to enter in your shell.
 | --- | --- | --- | --- |
 | `ENGY_APP_IMAGE` | Production application image | `docker.io/pmelendez2/gb-energy-ingest:VERSION` | Keep at a verified release |
 | `ENGY_DB_IMAGE` | MariaDB image | `mariadb:lts` | None |
-| `ENGY_DB_NAME` | Database name | `energy_ingest` | None |
-| `ENGY_DB_USER` | Database application account | `energy_ingest` | None |
+| `ENGY_DB_NAME` | Database name | `energy-ingest` | None |
+| `ENGY_DB_USER` | Database application account | `energy-ingest` | None |
 | `ENGY_DB_PWD_FILE` | Application password file path | `./prod-secrets/energy_db_pwd` | None |
 | `ENGY_DB_ROOT_PWD_FILE` | Database initialization password file path | `./prod-secrets/energy_db_root_pwd` | None |
 

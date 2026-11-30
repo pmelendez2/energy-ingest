@@ -310,7 +310,7 @@ def main():
     fixtures = git_fixtures(repo, project)
     if not fixtures:
         sys.exit("ERROR: No tracked XML fixtures found")
-    state_dir = Path.home() / ".local/state/energy_ingest"
+    state_dir = Path.home() / ".local/state/energy-ingest"
     state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(state_dir, 0o700)
     approvals_path = state_dir / "xml_fixture_approvals.json"

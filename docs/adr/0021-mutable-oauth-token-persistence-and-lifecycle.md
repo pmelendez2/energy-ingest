@@ -8,7 +8,7 @@
 
 ## Context
 
-`energy_ingest` may acquire Green Button/ESPI data from Data Custodians using
+`energy-ingest` may acquire Green Button/ESPI data from Data Custodians using
 OAuth-protected interfaces such as Green Button Connect My Data (CMD).
 
 OAuth introduces mutable authorization state such as access tokens, refresh
@@ -33,7 +33,7 @@ a demonstrated requirement exists.
 
 ## Decision
 
-`energy_ingest` will treat OAuth authorization state as sensitive, mutable
+`energy-ingest` will treat OAuth authorization state as sensitive, mutable
 application state.
 
 For the initial residential scope:

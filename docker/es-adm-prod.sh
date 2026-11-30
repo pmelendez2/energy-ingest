@@ -30,7 +30,7 @@ fi
 
 : "${ENGY_DB_NAME:?database name is required}"
 case "$ENGY_DB_NAME" in
-    ''|*[!A-Za-z0-9_]*)
+    ''|*[!A-Za-z0-9_-]*)
         echo 'Invalid database name.' >&2
         exit 2
         ;;
@@ -52,7 +52,7 @@ case "${1:-} ${2:-}" in
         user="${ENGY_DB_USER:?database user is required}"
         variable=ENGY_DB_URL
         case "$user" in
-            ''|*[!A-Za-z0-9_]*)
+            ''|*[!A-Za-z0-9_-]*)
                 echo 'Invalid database user.' >&2
                 exit 2
                 ;;

@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` uses provider profiles to retain sanitized Green Button
+`energy-ingest` uses provider profiles to retain sanitized Green Button
 fixtures and regression expectations. Profiles improve regression coverage;
 they are not a prerequisite for ingesting otherwise supported Green Button
 data.
@@ -18,7 +18,7 @@ reconciliation of contributions. The current `gb_profile` utility
 is run with Cargo inside the source checkout and resolves its profile root
 relative to the crate's build-time manifest directory. This is useful for
 development but is not suitable as the only interface for contributors who
-do not have Git, Rust, MariaDB, or an `energy_ingest` checkout.
+do not have Git, Rust, MariaDB, or an `energy-ingest` checkout.
 
 Contributors need a local-first workflow that can inspect authorized Green
 Button XML, prepare candidate profiles, review privacy-sensitive material,
@@ -90,7 +90,7 @@ identify the specific schemas and versions used. Unsupported schema
 versions shall be reported as unverified, not silently treated as valid.
 
 Local validation shall separately report XML schema conformance,
-`energy_ingest` parsing compatibility, golden-fixture expectations,
+`energy-ingest` parsing compatibility, golden-fixture expectations,
 and regression results. A passing parser test alone shall not imply
 full ESPI conformance.
 

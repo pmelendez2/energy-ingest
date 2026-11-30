@@ -35,7 +35,7 @@ The Data Custodian acquisition/authentication boundary will support OAuth 2.0 as
 
 OAuth support will be centralized and reusable rather than independently reimplemented by each Data Custodian adapter.
 
-`energy_ingest` should rely on maintained open-source OAuth implementations for standards-level OAuth mechanics where suitable, rather than implementing the protocol from scratch.
+`energy-ingest` should rely on maintained open-source OAuth implementations for standards-level OAuth mechanics where suitable, rather than implementing the protocol from scratch.
 
 Data Custodian adapters may provide integration-specific configuration or behavior needed to use that common OAuth capability.
 

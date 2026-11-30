@@ -7,7 +7,7 @@
 
 ## Context
 
-`energy_ingest` is still in its pre-implementation architecture phase and is initially maintained by one person.
+`energy-ingest` is still in its pre-implementation architecture phase and is initially maintained by one person.
 
 The project needs stable architectural records without creating process overhead that makes early corrections unnecessarily expensive.
 

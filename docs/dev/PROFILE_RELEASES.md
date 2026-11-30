@@ -24,7 +24,7 @@ captured at compile time. A local `--release` build remains a
 
 ## Local build and validation
 
-From the `energy_ingest` repository root:
+From the `energy-ingest` repository root:
 
 ```bash
 cargo test --workspace
@@ -53,8 +53,8 @@ them as GitHub Release assets. The tag and artifacts are not a
 substitute for human release approval or downstream verification.
 
 **Repository layout:** The workflow operates from the standalone
-`energy_ingest` repository root. The executable package is in
-`crates/gb_profile`; do not introduce an extra `energy_ingest/` path.
+`energy-ingest` repository root. The executable package is in
+`crates/gb_profile`; do not introduce an extra `energy-ingest/` path.
 
 ## Installed usage
 

@@ -10,7 +10,7 @@ Record platforms and workflows with documented verification evidence.
 
 **Intended Audience:** Maintainers, contributors, and release reviewers.
 
-This file records environments in which the current `energy_ingest`
+This file records environments in which the current `energy-ingest`
 development and verification workflows have been exercised successfully.
 
 It is a validation record, not a guarantee that unlisted environments are
@@ -82,7 +82,7 @@ UPDATE
 DELETE
 ```
 
-on the `energy_ingest` database.
+on the `energy-ingest` database.
 
 A direct `CREATE TABLE` attempt using the runtime account was rejected by
 MariaDB.
@@ -126,7 +126,7 @@ Validated on a Raspberry Pi 5 running 64-bit Linux (`aarch64`).
 The repository was cloned into:
 
 ```text
-~/energy-portability-test/energy_ingest
+~/energy-portability-test/energy-ingest
 ```
 
 This location intentionally did not reproduce the normal workstation path or

@@ -11,8 +11,8 @@ CURL_IMAGE="${ENGY_TEST_CURL_IMAGE:-curlimages/curl:8.16.0}"
 FIXTURE_DEFAULT="$ROOT/profiles/sdge/fixtures/"
 FIXTURE_DEFAULT+="sdge-electric-one-day-hourly.xml"
 FIXTURE="${ENGY_E2E_FIXTURE:-$FIXTURE_DEFAULT}"
-DB_NAME=energy_ingest_e2e
-DB_USER=energy_ingest_e2e
+DB_NAME=energy-ingest-e2e
+DB_USER=energy-ingest-e2e
 WORK="$(mktemp -d)"
 NAME="engy-e2e-$(openssl rand -hex 5)"
 NET="$NAME"
@@ -94,11 +94,12 @@ docker run -d --name "$DB" --network "$NET" \
     -e MARIADB_PASSWORD_FILE=/run/secrets/energy_db_pwd \
     -e MARIADB_ROOT_PASSWORD_FILE=/run/secrets/energy_db_root_pwd \
     --health-cmd='healthcheck.sh --connect --innodb_initialized' \
-    --health-interval=2s --health-retries=30 \
+    --health-interval=5s --health-timeout=3s \
+    --health-retries=20 --health-start-period=60s \
     "$DB_IMAGE" >/dev/null
 
 ready=false
-for _ in $(seq 1 60); do
+for _ in $(seq 1 100); do
     state="$(docker inspect -f '{{.State.Health.Status}}' "$DB")"
     if [ "$state" = healthy ]; then
         ready=true
@@ -107,7 +108,11 @@ for _ in $(seq 1 60); do
     [ "$state" != unhealthy ] || break
     sleep 2
 done
-[ "$ready" = true ] || fail 'Disposable MariaDB did not become healthy'
+if [ "$ready" != true ]; then
+    docker inspect --format '{{json .State.Health}}' "$DB" >&2
+    docker logs --tail 50 "$DB" >&2
+    fail 'Disposable MariaDB did not become healthy'
+fi
 
 # Apply the same restricted grants used by the production installer.
 docker cp "$ROOT/deploy/docker-compose/10-runtime-grants.sh" \
