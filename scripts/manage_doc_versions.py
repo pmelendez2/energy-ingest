@@ -223,8 +223,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--check', action='store_true')
-    group.add_argument('--set-energy-ingest', metavar='VERSION')
-    group.add_argument('--set-ha-energy-usage', metavar='VERSION')
+    group.add_argument('--set-energy-ingest', dest="backend_version", metavar='VERSION')
+    group.add_argument('--set-ha-energy-usage', dest="integration_version", metavar='VERSION')
     parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args()
     try:
@@ -232,8 +232,8 @@ def main() -> int:
         if args.check:
             require(not plan(root), 'Current version references differ')
         else:
-            product = BACKEND if args.set_energy_ingest is not None else HA
-            version = args.set_energy_ingest if product == BACKEND else args.set_ha_energy_usage
+            product = BACKEND if args.backend_version is not None else HA
+            version = args.backend_version if product == BACKEND else args.integration_version
             apply(root, plan(root, product, version))
         versions = metadata(root)
         print(f'Version check passed: {BACKEND}={versions[BACKEND]}, '
